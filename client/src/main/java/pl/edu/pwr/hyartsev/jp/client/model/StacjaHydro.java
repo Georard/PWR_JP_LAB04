@@ -4,10 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Reprezentuje pojedynczą stację hydrologiczną
@@ -60,5 +57,9 @@ public class StacjaHydro {
             return PoziomStanu.BRAK_DANYCH;
         }
         return PoziomStanu.NORMA;
+    }
+
+    public List<Pomiar> getHistoria() {
+        return Collections.unmodifiableList(historia);
     }
 }
